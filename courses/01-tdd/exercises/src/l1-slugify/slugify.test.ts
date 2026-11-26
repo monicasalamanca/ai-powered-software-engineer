@@ -62,3 +62,9 @@ test('Truncation happens at a word boundary, and the result never ends with a se
 test('If even the first word is longer than maxLength, it is cut hard', () => {
   expect(slugify('Hello World', { maxLength: 4 })).toBe('hell');
 });
+
+test('maxLength that is not an integer ≥ 1 throws a RangeError', () => {
+  expect(() => slugify('Hello World', { maxLength: 0 })).toThrow(RangeError);
+  expect(() => slugify('Hello World', { maxLength: -1 })).toThrow(RangeError);
+  expect(() => slugify('Hello World', { maxLength: 3.14 })).toThrow(RangeError);
+});

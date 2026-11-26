@@ -41,5 +41,9 @@ export function slugify(_input: string, _options: SlugifyOptions = {}): string {
     slug = lastSeparator > 0 ? slug.slice(0, lastSeparator) : slug.slice(0, _options.maxLength);
   }
 
+  if (_options.maxLength !== undefined && (_options.maxLength < 1 || !Number.isInteger(_options.maxLength))) {
+    throw new RangeError('maxLength must be an integer greater than or equal to 1');
+  }
+
   return slug;
 }

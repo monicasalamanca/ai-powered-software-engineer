@@ -58,3 +58,7 @@ test('Truncation happens at a word boundary, and the result never ends with a se
   expect(slugify('Hello World', { maxLength: 8 })).toBe('hello');
   expect(slugify('Hello World', { maxLength: 9 })).toBe('hello');
 });
+
+test('If even the first word is longer than maxLength, it is cut hard', () => {
+  expect(slugify('Hello World', { maxLength: 4 })).toBe('hell');
+});

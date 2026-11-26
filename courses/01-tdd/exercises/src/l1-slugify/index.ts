@@ -27,10 +27,19 @@ export function slugify(_input: string, _options: SlugifyOptions = {}): string {
     .replace(/[^a-z0-9]+/gi, separator) // Replace non-alphanumeric with separator
     .replace(new RegExp(`^${separator}+|${separator}+$`, 'g'), ''); // Trim separator from ends
 
-
   // If the result is empty or only separators, return ''
   if (!slug || /^[^a-z0-9]+$/.test(slug)) {
     return '';
   }
+
+  // If maxLength is specified, truncate to the last full word within maxLength
+  if (_options.maxLength && slug.length > _options.maxLength) {
+    if (slug[_options.maxLength] === separator) {
+      slug = slug.slice(0, _options.maxLength);
+    }
+    const lastSeparator = slug.lastIndexOf(separator, _options.maxLength);
+    slug = lastSeparator > 0 ? slug.slice(0, lastSeparator) : slug.slice(0, _options.maxLength);
+  }
+
   return slug;
 }

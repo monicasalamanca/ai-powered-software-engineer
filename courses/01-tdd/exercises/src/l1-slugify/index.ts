@@ -19,7 +19,13 @@ export function slugify(_input: string, _options: SlugifyOptions = {}): string {
       .toLowerCase()
       .replace(/([ -_]+)/g, separator)
       .replace(new RegExp(`^${separator}+|${separator}+$`, 'g'), '');
+  } else if (/^[^a-zA-Z0-9]*[a-zA-Z0-9]+([ -_]+[a-zA-Z0-9]+)+[^a-zA-Z0-9]*$/.test(_input)) {
+    const separator = _options.separator ?? '-';
+    return _input
+      .toLowerCase()
+      .replace(/([ -_]+)/g, separator)
+      .replace(new RegExp(`^${separator}+|${separator}+$`, 'g'), '');
+  } else {
+    throw new Error('Not implemented');
   }
-    
-  throw new Error('Not implemented');
 }

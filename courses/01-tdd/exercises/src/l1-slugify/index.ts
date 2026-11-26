@@ -11,6 +11,8 @@ export interface SlugifyOptions {
 export function slugify(_input: string, _options: SlugifyOptions = {}): string {
   if (/^[^a-zA-Z0-9]*$/.test(_input) || _input === '' || _input === '   ') {
     return '';
+  } else if (/^[a-zA-Z0-9]+$/.test(_input)) {
+    return _input.toLowerCase();
   }
     
   throw new Error('Not implemented');

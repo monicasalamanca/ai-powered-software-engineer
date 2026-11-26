@@ -65,6 +65,7 @@ test('If even the first word is longer than maxLength, it is cut hard', () => {
 
 test('maxLength that is not an integer ≥ 1 throws a RangeError', () => {
   expect(() => slugify('Hello World', { maxLength: 0 })).toThrow(RangeError);
+  expect(() => slugify('Hello World', { maxLength: NaN })).toThrow(RangeError);
   expect(() => slugify('Hello World', { maxLength: -1 })).toThrow(RangeError);
   expect(() => slugify('Hello World', { maxLength: 3.14 })).toThrow(RangeError);
 });

@@ -8,11 +8,15 @@ export interface SlugifyOptions {
   maxLength?: number;
 }
 
-const charMap = {
-  'ß': 'ss', 'ø': 'o', 'Ø': 'O', 'ł': 'l', 'Ł': 'L', 'đ': 'd', 'Đ': 'D', 'æ': 'ae', 'Æ': 'AE', 'œ': 'oe', 'Œ': 'OE'
-};
-
 export function slugify(_input: string, _options: SlugifyOptions = {}): string {
+  if (_options.maxLength !== undefined && (_options.maxLength < 1 || !Number.isInteger(_options.maxLength))) {
+    throw new RangeError('maxLength must be an integer greater than or equal to 1');
+  }
+  
+  if (_options.separator !== undefined && (typeof _options.separator !== 'string' || _options.separator.length === 0 || /[a-zA-Z0-9]/.test(_options.separator))) {
+    throw new RangeError('separator must be a non-empty string containing only letters and digits');
+  }
+  
   const separator = _options.separator ?? '-';
   // Remove all non-alphanumeric characters from start and end, and normalize spaces/underscores/hyphens to separator
   let slug = _input
@@ -39,10 +43,6 @@ export function slugify(_input: string, _options: SlugifyOptions = {}): string {
     }
     const lastSeparator = slug.lastIndexOf(separator, _options.maxLength);
     slug = lastSeparator > 0 ? slug.slice(0, lastSeparator) : slug.slice(0, _options.maxLength);
-  }
-
-  if (_options.maxLength !== undefined && (_options.maxLength < 1 || !Number.isInteger(_options.maxLength))) {
-    throw new RangeError('maxLength must be an integer greater than or equal to 1');
   }
 
   return slug;

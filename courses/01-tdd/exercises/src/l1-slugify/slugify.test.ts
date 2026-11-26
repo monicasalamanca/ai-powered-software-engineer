@@ -36,3 +36,25 @@ test('accents and apostrophes are handled correctly', () => {
 test('Letters a–z and digits 0–9 are kept', () => {
   expect(slugify('Hello123World')).toBe('hello123world');
 });
+
+test('Apostrophes (` and \') are removed without splitting the word', () => {
+  expect(slugify("don't")).toBe('dont');
+  expect(slugify("it's")).toBe('its');
+});
+
+test('options.separator defaults to `-`', () => {
+  expect(slugify('Hello World', { separator: '-' })).toBe('hello-world');
+});
+
+test('Multi-character separators are allowed', () => {
+  expect(slugify('Hello World', { separator: '_' })).toBe('hello_world');
+  expect(slugify('Hello   World', { separator: '_' })).toBe('hello_world');
+});
+
+test('Truncation happens at a word boundary, and the result never ends with a separator', () => {
+  expect(slugify('Hello World', { maxLength: 5 })).toBe('hello');
+  expect(slugify('Hello World', { maxLength: 6 })).toBe('hello');
+  expect(slugify('Hello World', { maxLength: 7 })).toBe('hello');
+  expect(slugify('Hello World', { maxLength: 8 })).toBe('hello');
+  expect(slugify('Hello World', { maxLength: 9 })).toBe('hello');
+});

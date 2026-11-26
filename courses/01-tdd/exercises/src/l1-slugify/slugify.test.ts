@@ -19,3 +19,9 @@ test('two words are joined by a separator', () => {
   expect(slugify('Hello-World')).toBe('hello-world');
   expect(slugify('Hello_World')).toBe('hello-world');
 });
+
+test('boundaries are handled correctly', () => {
+  expect(slugify('Hello, World!')).toBe('hello-world');
+  expect(slugify('  Hello World  ')).toBe('hello-world');
+  expect(slugify('---Hello---World---')).toBe('hello-world');
+});

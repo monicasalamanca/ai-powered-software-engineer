@@ -8,13 +8,25 @@ export interface SlugifyOptions {
   maxLength?: number;
 }
 
+const charMap = {
+  'ß': 'ss', 'ø': 'o', 'Ø': 'O', 'ł': 'l', 'Ł': 'L', 'đ': 'd', 'Đ': 'D', 'æ': 'ae', 'Æ': 'AE', 'œ': 'oe', 'Œ': 'OE'
+};
+
 export function slugify(_input: string, _options: SlugifyOptions = {}): string {
   const separator = _options.separator ?? '-';
   // Remove all non-alphanumeric characters from start and end, and normalize spaces/underscores/hyphens to separator
   let slug = _input
     .toLowerCase()
+    .normalize('NFD')                   // Split accented characters into base + accent
+    .replace(/[\u0300-\u036f]/g, '')    // Remove accent marks
+    .toLowerCase()                      // Convert to lowercase
+    .trim()                             // Remove leading/trailing spaces
+    .replace(/['’]/g, '')               // Remove straight and curly apostrophes
+    .replace(/[^a-z0-9]+/g, '-')        // Replace spaces and other symbols with hyphens
+    .replace(/^-+|-+$/g, '')            // Remove leading or trailing hyphens
     .replace(/[^a-z0-9]+/gi, separator) // Replace non-alphanumeric with separator
     .replace(new RegExp(`^${separator}+|${separator}+$`, 'g'), ''); // Trim separator from ends
+
 
   // If the result is empty or only separators, return ''
   if (!slug || /^[^a-z0-9]+$/.test(slug)) {

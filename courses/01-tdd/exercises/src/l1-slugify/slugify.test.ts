@@ -8,3 +8,9 @@ test('No letter or digit in input gives an empty string', () => {
   expect(slugify('   ')).toBe('');
 });
 
+// A single word
+test('the result should be lowecase', () => {
+  expect(slugify('Hello')).toBe('hello');
+  expect(slugify('WORLD')).toBe('world');
+  expect(slugify('TeStInG')).toBe('testing');
+});

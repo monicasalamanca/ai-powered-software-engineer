@@ -25,3 +25,14 @@ test('boundaries are handled correctly', () => {
   expect(slugify('  Hello World  ')).toBe('hello-world');
   expect(slugify('---Hello---World---')).toBe('hello-world');
 });
+
+// test('accents and apostrophes are handled correctly', () => {
+//   expect(slugify('Café')).toBe('cafe');
+//   expect(slugify('naïve')).toBe('naive');
+//   expect(slugify("O'Connor")).toBe('oconnor');
+//   expect(slugify("it's")).toBe('its');
+// });
+
+test('Letters a–z and digits 0–9 are kept', () => {
+  expect(slugify('Hello123World')).toBe('hello123world');
+});

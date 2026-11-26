@@ -9,23 +9,16 @@ export interface SlugifyOptions {
 }
 
 export function slugify(_input: string, _options: SlugifyOptions = {}): string {
-  if (/^[^a-zA-Z0-9]*$/.test(_input) || _input === '' || _input === '   ') {
+  const separator = _options.separator ?? '-';
+  // Remove all non-alphanumeric characters from start and end, and normalize spaces/underscores/hyphens to separator
+  let slug = _input
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/gi, separator) // Replace non-alphanumeric with separator
+    .replace(new RegExp(`^${separator}+|${separator}+$`, 'g'), ''); // Trim separator from ends
+
+  // If the result is empty or only separators, return ''
+  if (!slug || /^[^a-z0-9]+$/.test(slug)) {
     return '';
-  } else if (/^[a-zA-Z0-9]+$/.test(_input)) {
-    return _input.toLowerCase();
-  } else if (/^[a-zA-Z0-9]+([ -_]+[a-zA-Z0-9]+)+$/.test(_input)) {
-    const separator = _options.separator ?? '-';
-    return _input
-      .toLowerCase()
-      .replace(/([ -_]+)/g, separator)
-      .replace(new RegExp(`^${separator}+|${separator}+$`, 'g'), '');
-  } else if (/^[^a-zA-Z0-9]*[a-zA-Z0-9]+([ -_]+[a-zA-Z0-9]+)+[^a-zA-Z0-9]*$/.test(_input)) {
-    const separator = _options.separator ?? '-';
-    return _input
-      .toLowerCase()
-      .replace(/([ -_]+)/g, separator)
-      .replace(new RegExp(`^${separator}+|${separator}+$`, 'g'), '');
-  } else {
-    throw new Error('Not implemented');
   }
+  return slug;
 }

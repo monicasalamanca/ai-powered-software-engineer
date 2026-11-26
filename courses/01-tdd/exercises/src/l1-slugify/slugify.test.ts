@@ -69,3 +69,9 @@ test('maxLength that is not an integer ≥ 1 throws a RangeError', () => {
   expect(() => slugify('Hello World', { maxLength: -1 })).toThrow(RangeError);
   expect(() => slugify('Hello World', { maxLength: 3.14 })).toThrow(RangeError);
 });
+
+test('separator that\'s empty, or that contains a letter or digit (a–z, A–Z, 0–9)', () => {
+  expect(() => slugify('Hello World', { separator: '' })).toThrow(RangeError);
+  expect(() => slugify('Hello World', { separator: 'a' })).toThrow(RangeError);
+  expect(() => slugify('Hello World', { separator: '0' })).toThrow(RangeError);
+});

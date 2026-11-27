@@ -75,3 +75,7 @@ test('separator that\'s empty, or that contains a letter or digit (a–z, A–Z,
   expect(() => slugify('Hello World', { separator: 'a' })).toThrow(RangeError);
   expect(() => slugify('Hello World', { separator: '0' })).toThrow(RangeError);
 });
+
+test('applies after & expansion', () => {
+  expect(slugify('salt & pepper', { maxLength: 8 })).toBe('salt-and');
+});

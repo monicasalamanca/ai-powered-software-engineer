@@ -16,33 +16,36 @@ export function slugify(_input: string, _options: SlugifyOptions = {}): string {
   if (_options.separator !== undefined && (typeof _options.separator !== 'string' || _options.separator.length === 0 || /[a-zA-Z0-9]/.test(_options.separator))) {
     throw new RangeError('separator must be a non-empty string containing only letters and digits');
   }
-  
-  const separator = _options.separator ?? '-';
-  // Remove all non-alphanumeric characters from start and end, and normalize spaces/underscores/hyphens to separator
-  let slug = _input
-    .toLowerCase()
-    .normalize('NFD')                   // Split accented characters into base + accent
-    .replace(/[\u0300-\u036f]/g, '')    // Remove accent marks
-    .toLowerCase()                      // Convert to lowercase
-    .trim()                             // Remove leading/trailing spaces
-    .replace(/['’]/g, '')               // Remove straight and curly apostrophes
-    .replace(/[^a-z0-9]+/g, '-')        // Replace spaces and other symbols with hyphens
-    .replace(/^-+|-+$/g, '')            // Remove leading or trailing hyphens
-    .replace(/[^a-z0-9]+/gi, separator) // Replace non-alphanumeric with separator
-    .replace(new RegExp(`^${separator}+|${separator}+$`, 'g'), ''); // Trim separator from ends
 
-  // If the result is empty or only separators, return ''
-  if (!slug || /^[^a-z0-9]+$/.test(slug)) {
+  // Check if input has any letters or digits BEFORE expanding '&' to 'and'
+  const normalized = _input
+    .toLowerCase()
+    .normalize('NFD')                         // Split accented characters into base + accent
+    .replace(/[\u0300-\u036f]/g, '');         // Remove accent marks
+
+  if (!/[a-z0-9]/.test(normalized)) {
     return '';
   }
 
-  // If maxLength is specified, truncate to the last full word within maxLength
-  if (_options.maxLength && slug.length > _options.maxLength) {
-    if (slug[_options.maxLength] === separator) {
+  const separator = _options.separator ?? '-';
+  const escapedSep = separator.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const trimSepRegex = new RegExp(`^(?:${escapedSep})+|(?:${escapedSep})+$`, 'g');
+
+  let slug = normalized
+    .trim()
+    .replace(/&/g, ' and ')
+    .replace(/['’]/g, '')
+    .replace(/[^a-z0-9]+/g, separator)
+    .replace(trimSepRegex, '');
+
+  if (_options.maxLength !== undefined && slug.length > _options.maxLength) {
+    if (slug.startsWith(separator, _options.maxLength)) {
       slug = slug.slice(0, _options.maxLength);
+    } else {
+      const lastSeparator = slug.lastIndexOf(separator, _options.maxLength);
+      slug = lastSeparator > 0 ? slug.slice(0, lastSeparator) : slug.slice(0, _options.maxLength);
     }
-    const lastSeparator = slug.lastIndexOf(separator, _options.maxLength);
-    slug = lastSeparator > 0 ? slug.slice(0, lastSeparator) : slug.slice(0, _options.maxLength);
+    slug = slug.replace(trimSepRegex, '');
   }
 
   return slug;

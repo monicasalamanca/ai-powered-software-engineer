@@ -49,6 +49,7 @@ test('options.separator defaults to `-`', () => {
 test('Multi-character separators are allowed', () => {
   expect(slugify('Hello World', { separator: '_' })).toBe('hello_world');
   expect(slugify('Hello   World', { separator: '_' })).toBe('hello_world');
+  expect(slugify(' Salt & Pepper ', { separator: '.' })).toBe('salt.and.pepper');
 });
 
 test('Truncation happens at a word boundary, and the result never ends with a separator', () => {
@@ -76,6 +77,6 @@ test('separator that\'s empty, or that contains a letter or digit (a–z, A–Z,
   expect(() => slugify('Hello World', { separator: '0' })).toThrow(RangeError);
 });
 
-test('applies after & expansion', () => {
+test('applies after ampersand expansion', () => {
   expect(slugify('salt & pepper', { maxLength: 8 })).toBe('salt-and');
 });

@@ -21,6 +21,11 @@ export function slugify(input: string, options: SlugifyOptions = {}): string {
   }
 
   // Check if input has any letters or digits BEFORE expanding '&' to 'and'
+  if (!/[a-zA-Z0-9]/.test(input)) {
+    return '';
+  }
+
+  // Normalize the input string to remove accents and convert to lowercase
   const normalized = input
     .toLowerCase()
     .normalize('NFD') // Split accented characters into base + accent

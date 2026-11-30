@@ -2,9 +2,16 @@ import { expect, test } from 'vitest';
 import { slugify } from './index';
 
 test('No letter or digit in input gives an empty string', () => {
-  expect(slugify('!@#$%^&*()')).toBe('');
+  expect(slugify('!@#$%^*()')).toBe('');
   expect(slugify('')).toBe('');
   expect(slugify('   ')).toBe('');
+});
+
+test('Ampersands are expanded to "and"', () => {
+  expect(slugify('&')).toBe('and');
+  expect(slugify('Salt & Pepper')).toBe('salt-and-pepper');
+  expect(slugify('Salt & Pepper', { separator: '_' })).toBe('salt_and_pepper');
+  expect(slugify('Salt & Pepper', { separator: '.' })).toBe('salt.and.pepper');
 });
 
 test('the result should be lowecase', () => {
@@ -37,7 +44,7 @@ test('Letters a–z and digits 0–9 are kept', () => {
   expect(slugify('Hello123World')).toBe('hello123world');
 });
 
-test('Apostrophes (` and \') are removed without splitting the word', () => {
+test("Apostrophes (` and ') are removed without splitting the word", () => {
   expect(slugify("don't")).toBe('dont');
   expect(slugify("it's")).toBe('its');
 });
@@ -71,7 +78,7 @@ test('maxLength that is not an integer ≥ 1 throws a RangeError', () => {
   expect(() => slugify('Hello World', { maxLength: 3.14 })).toThrow(RangeError);
 });
 
-test('separator that\'s empty, or that contains a letter or digit (a–z, A–Z, 0–9)', () => {
+test("separator that's empty, or that contains a letter or digit (a–z, A–Z, 0–9)", () => {
   expect(() => slugify('Hello World', { separator: '' })).toThrow(RangeError);
   expect(() => slugify('Hello World', { separator: 'a' })).toThrow(RangeError);
   expect(() => slugify('Hello World', { separator: '0' })).toThrow(RangeError);

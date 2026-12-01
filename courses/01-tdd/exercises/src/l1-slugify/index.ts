@@ -25,11 +25,6 @@ export function slugify(input: string, options: SlugifyOptions = {}): string {
   .toLowerCase()
   .normalize('NFD') // Split accented characters into base + accent
   .replace(/[\u0300-\u036f]/g, ''); // Remove accent marks
-  
-  // // Check if input has any letters or digits BEFORE expanding '&' to 'and'
-  // if (!/[a-z0-9]/.test(normalized)) {
-  //   return '';
-  // }
 
   const separator = options.separator ?? '-';
   const escapedSep = separator.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');

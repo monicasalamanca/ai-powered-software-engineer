@@ -1,16 +1,17 @@
 import { expect, test } from 'vitest';
 import { slugify } from './index';
 
+test('Ampersands are expanded to "and"', () => {
+  expect(slugify('&')).toBe('and');
+  expect(slugify('Salt & Pepper')).toBe('salt-and-pepper');
+  expect(slugify('Salt & Pepper', { separator: '_' })).toBe('salt_and_pepper');
+  expect(slugify('Salt & Pepper', { separator: '.' })).toBe('salt.and.pepper');
+});
+
 test('No letter or digit in input gives an empty string', () => {
   expect(slugify('!@#$%^&*()')).toBe('');
   expect(slugify('')).toBe('');
   expect(slugify('   ')).toBe('');
-});
-
-test('Ampersands are expanded to "and"', () => {
-  expect(slugify('Salt & Pepper')).toBe('salt-and-pepper');
-  expect(slugify('Salt & Pepper', { separator: '_' })).toBe('salt_and_pepper');
-  expect(slugify('Salt & Pepper', { separator: '.' })).toBe('salt.and.pepper');
 });
 
 test('the result should be lowecase', () => {

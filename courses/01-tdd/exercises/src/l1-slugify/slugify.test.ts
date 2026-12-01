@@ -37,6 +37,7 @@ test('accents and apostrophes are handled correctly', () => {
   expect(slugify('naïve')).toBe('naive');
   expect(slugify("O'Connor")).toBe('oconnor');
   expect(slugify("it's")).toBe('its');
+  expect( slugify('é')).toBe('e');
 });
 
 test('Letters a–z and digits 0–9 are kept', () => {
@@ -67,6 +68,9 @@ test('Truncation happens at a word boundary, and the result never ends with a se
 });
 
 test('If even the first word is longer than maxLength, it is cut hard', () => {
+  expect(slugify('Hello World', { maxLength: 1 })).toBe('h');
+  expect(slugify('Hello World', { maxLength: 2 })).toBe('he');
+  expect(slugify('Hello World', { maxLength: 3 })).toBe('hel');
   expect(slugify('Hello World', { maxLength: 4 })).toBe('hell');
 });
 

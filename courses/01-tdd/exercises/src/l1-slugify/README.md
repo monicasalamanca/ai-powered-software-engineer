@@ -38,7 +38,7 @@ Multi-character separators are allowed: `{ separator: '--' }` → `'hello--world
 
 **Degenerate input**
 12. Input with no letters or digits gives `''`: `slugify('!!!')` → `''`, `slugify('')` → `''`. This is
-    judged **after** `&` becomes `and` (rule 4), so `'&'` is not degenerate.
+judged **after** `&` becomes `and` (rule 4), so `'&'` is not degenerate.
 
 **Invalid options** throw a `RangeError` (checked even when the input is empty):
 13. `maxLength` that isn't an integer ≥ 1.

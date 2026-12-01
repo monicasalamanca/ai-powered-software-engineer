@@ -9,7 +9,7 @@ test('Ampersands are expanded to "and"', () => {
 });
 
 test('No letter or digit in input gives an empty string', () => {
-  expect(slugify('!@#$%^&*()')).toBe('');
+  expect(slugify('!@#$%^*()')).toBe('');
   expect(slugify('')).toBe('');
   expect(slugify('   ')).toBe('');
 });

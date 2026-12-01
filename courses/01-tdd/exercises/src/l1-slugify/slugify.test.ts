@@ -38,7 +38,7 @@ test('accents and apostrophes are handled correctly', () => {
   expect(slugify('naïve')).toBe('naive');
   expect(slugify("O'Connor")).toBe('oconnor');
   expect(slugify("it's")).toBe('its');
-  expect( slugify('é')).toBe('e');
+  expect(slugify('é')).toBe('e');
 });
 
 test('Letters a–z and digits 0–9 are kept', () => {

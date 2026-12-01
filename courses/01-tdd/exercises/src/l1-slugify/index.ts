@@ -19,17 +19,17 @@ export function slugify(input: string, options: SlugifyOptions = {}): string {
   ) {
     throw new RangeError('separator must be a non-empty string containing no letters or digits');
   }
-
-  // Check if input has any letters or digits BEFORE expanding '&' to 'and'
-  if (!/[a-zA-Z0-9]/.test(input)) {
-    return '';
-  }
-
+  
   // Normalize the input string to remove accents and convert to lowercase
   const normalized = input
-    .toLowerCase()
-    .normalize('NFD') // Split accented characters into base + accent
-    .replace(/[\u0300-\u036f]/g, ''); // Remove accent marks
+  .toLowerCase()
+  .normalize('NFD') // Split accented characters into base + accent
+  .replace(/[\u0300-\u036f]/g, ''); // Remove accent marks
+  
+  // Check if input has any letters or digits BEFORE expanding '&' to 'and'
+  if (!/[a-z0-9]/.test(normalized)) {
+    return '';
+  }
 
   const separator = options.separator ?? '-';
   const escapedSep = separator.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');

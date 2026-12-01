@@ -18,7 +18,7 @@ Write your tests in `src/l1-slugify/slugify.test.ts` (any `*.test.ts` in this fo
 1. The result is lowercase.
 2. Accents and diacritics are removed: `'Crème Brûlée'` → `'creme-brulee'`.
 3. Letters `a–z` and digits `0–9` are kept: `'Top 10 Tips'` → `'top-10-tips'`.
-4. `&` becomes the word `and`: `'Salt & Pepper'` → `'salt-and-pepper'`, `'R&D'` → `'r-and-d'`.
+4. `&` becomes the word `and`: `'Salt & Pepper'` → `'salt-and-pepper'`, `'R&D'` → `'r-and-d'`, `'&'` → `'and'`.
 5. Apostrophes (`'` and `’`) are **removed** without splitting the word: `"Don't Stop"` → `'dont-stop'`.
 6. Every other character (whitespace, punctuation, symbols, `-`, `_`) is a **word boundary**:
    `'3.14 is pi'` → `'3-14-is-pi'`, `'snake_case'` → `'snake-case'`.
@@ -37,7 +37,8 @@ Multi-character separators are allowed: `{ separator: '--' }` → `'hello--world
 `('supercalifragilistic', { maxLength: 5 })` → `'super'`.
 
 **Degenerate input**
-12. Input with no letters or digits gives `''`: `slugify('!!!')` → `''`, `slugify('')` → `''`.
+12. Input with no letters or digits gives `''`: `slugify('!!!')` → `''`, `slugify('')` → `''`. This is
+    judged **after** `&` becomes `and` (rule 4), so `'&'` is not degenerate.
 
 **Invalid options** throw a `RangeError` (checked even when the input is empty):
 13. `maxLength` that isn't an integer ≥ 1.

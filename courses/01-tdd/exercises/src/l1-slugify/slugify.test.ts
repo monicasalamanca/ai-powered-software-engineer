@@ -57,6 +57,7 @@ test('options.separator defaults to `-`', () => {
 test('Multi-character separators are allowed', () => {
   expect(slugify('Hello World', { separator: '_' })).toBe('hello_world');
   expect(slugify('Hello World', { separator: '---' })).toBe('hello---world');
+  expect(slugify('Hello World!', { separator: '..' })).toBe('hello..world');
   expect(slugify('Hello   World', { separator: '_' })).toBe('hello_world');
   expect(slugify(' Salt & Pepper ', { separator: '.' })).toBe('salt.and.pepper');
 });

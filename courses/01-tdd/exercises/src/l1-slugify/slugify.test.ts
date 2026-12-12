@@ -44,20 +44,20 @@ test('boundaries are defaulted to stripping whitespace and joining words by a da
 });
 
 test.each([
-  ['Hello World', {maxLength: 5}, 'hello'],
-  ['Hello World', {maxLength: 6}, 'hello'],
-  ['Hello World', {maxLength: 7}, 'hello'],
-  ['Hello World', {maxLength: 8}, 'hello'],
-  ['Hello World', {maxLength: 9}, 'hello'],
-])('slugify truncates at a word boundaryto maxLength (%s, %o)', (input, options, expected) => {
+  ['Hello World', { maxLength: 5 }, 'hello'],
+  ['Hello World', { maxLength: 6 }, 'hello'],
+  ['Hello World', { maxLength: 7 }, 'hello'],
+  ['Hello World', { maxLength: 8 }, 'hello'],
+  ['Hello World', { maxLength: 9 }, 'hello'],
+])('slugify truncates at a word boundary to maxLength (%s, %o)', (input, options, expected) => {
   expect(slugify(input, options)).toBe(expected);
 });
 
 test.each([
-  ['Hello World', {maxLength: 1}, 'h'],
-  ['Hello World', {maxLength: 2}, 'he'],
-  ['Hello World', {maxLength: 3}, 'hel'],
-  ['Hello World', {maxLength: 4}, 'hell'],
+  ['Hello World', { maxLength: 1 }, 'h'],
+  ['Hello World', { maxLength: 2 }, 'he'],
+  ['Hello World', { maxLength: 3 }, 'hel'],
+  ['Hello World', { maxLength: 4 }, 'hell'],
 ])('slugify truncates hard to maxLength (%s, %o)', (input, options, expected) => {
   expect(slugify(input, options)).toBe(expected);
 });
@@ -97,4 +97,3 @@ test("separator that's empty, or that contains a letter or digit (a–z, A–Z, 
   expect(() => slugify('Hello World', { separator: 'a' })).toThrow(RangeError);
   expect(() => slugify('Hello World', { separator: '0' })).toThrow(RangeError);
 });
-

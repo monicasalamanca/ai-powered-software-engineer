@@ -62,19 +62,23 @@ test('Multi-character separators are allowed', () => {
   expect(slugify(' Salt & Pepper ', { separator: '.' })).toBe('salt.and.pepper');
 });
 
-test('Truncation happens at a word boundary, and the result never ends with a separator', () => {
-  expect(slugify('Hello World', { maxLength: 5 })).toBe('hello');
-  expect(slugify('Hello World', { maxLength: 6 })).toBe('hello');
-  expect(slugify('Hello World', { maxLength: 7 })).toBe('hello');
-  expect(slugify('Hello World', { maxLength: 8 })).toBe('hello');
-  expect(slugify('Hello World', { maxLength: 9 })).toBe('hello');
+test.each([
+  ['Hello World', {maxLength: 5}, 'hello'],
+  ['Hello World', {maxLength: 6}, 'hello'],
+  ['Hello World', {maxLength: 7}, 'hello'],
+  ['Hello World', {maxLength: 8}, 'hello'],
+  ['Hello World', {maxLength: 9}, 'hello'],
+])('slugify truncates at a word boundaryto maxLength (%s, %o)', (input, options, expected) => {
+  expect(slugify(input, options)).toBe(expected);
 });
 
-test('If even the first word is longer than maxLength, it is cut hard', () => {
-  expect(slugify('Hello World', { maxLength: 1 })).toBe('h');
-  expect(slugify('Hello World', { maxLength: 2 })).toBe('he');
-  expect(slugify('Hello World', { maxLength: 3 })).toBe('hel');
-  expect(slugify('Hello World', { maxLength: 4 })).toBe('hell');
+test.each([
+  ['Hello World', {maxLength: 1}, 'h'],
+  ['Hello World', {maxLength: 2}, 'he'],
+  ['Hello World', {maxLength: 3}, 'hel'],
+  ['Hello World', {maxLength: 4}, 'hell'],
+])('slugify truncates hard to maxLength (%s, %o)', (input, options, expected) => {
+  expect(slugify(input, options)).toBe(expected);
 });
 
 test('maxLength that is not an integer ≥ 1 throws a RangeError', () => {
@@ -90,6 +94,6 @@ test("separator that's empty, or that contains a letter or digit (a–z, A–Z, 
   expect(() => slugify('Hello World', { separator: '0' })).toThrow(RangeError);
 });
 
-test('applies after ampersand expansion', () => {
+test('after ampersand expansion, the result is truncated to maxLength', () => {
   expect(slugify('salt & pepper', { maxLength: 8 })).toBe('salt-and');
 });

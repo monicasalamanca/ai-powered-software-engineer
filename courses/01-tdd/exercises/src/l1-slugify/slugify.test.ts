@@ -8,32 +8,32 @@ test('Ampersands are expanded to "and"', () => {
   expect(slugify('Salt & Pepper', { separator: '.' })).toBe('salt.and.pepper');
 });
 
-test('No letter or digit in input gives an empty string', () => {
+test('Non alphanumeric inputs are converted to an empty string', () => {
   expect(slugify('!@#$%^*()')).toBe('');
   expect(slugify('')).toBe('');
   expect(slugify('   ')).toBe('');
 });
 
-test('the result should be lowecase', () => {
+test('the output should be lowercase', () => {
   expect(slugify('Hello')).toBe('hello');
   expect(slugify('WORLD')).toBe('world');
   expect(slugify('TeStInG')).toBe('testing');
 });
 
-test('two words are joined by a separator', () => {
+test('two words are joined by a dash', () => {
   expect(slugify('Hello World')).toBe('hello-world');
   expect(slugify('Hello   World')).toBe('hello-world');
   expect(slugify('Hello-World')).toBe('hello-world');
   expect(slugify('Hello_World')).toBe('hello-world');
 });
 
-test('boundaries are handled correctly', () => {
+test('boundaries are defaulted to stripping whitespace and joining words by a dash', () => {
   expect(slugify('Hello, World!')).toBe('hello-world');
   expect(slugify('  Hello World  ')).toBe('hello-world');
   expect(slugify('---Hello---World---')).toBe('hello-world');
 });
 
-test('accents and apostrophes are handled correctly', () => {
+test('accents and apostrophes are all removed', () => {
   expect(slugify('Café')).toBe('cafe');
   expect(slugify('naïve')).toBe('naive');
   expect(slugify("O'Connor")).toBe('oconnor');
@@ -84,7 +84,7 @@ test('maxLength that is not an integer ≥ 1 throws a RangeError', () => {
   expect(() => slugify('Hello World', { maxLength: 3.14 })).toThrow(RangeError);
 });
 
-test("separator that's empty, or that contains a letter or digit (a–z, A–Z, 0–9)", () => {
+test("separator that's empty, or that contains a letter or digit (a–z, A–Z, 0–9) throws a RangeError", () => {
   expect(() => slugify('Hello World', { separator: '' })).toThrow(RangeError);
   expect(() => slugify('Hello World', { separator: 'a' })).toThrow(RangeError);
   expect(() => slugify('Hello World', { separator: '0' })).toThrow(RangeError);

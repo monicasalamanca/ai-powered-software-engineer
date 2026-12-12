@@ -6,7 +6,7 @@ export interface SlugifyOptions {
 export function slugify(input: string, options: SlugifyOptions = {}): string {
   if (
     options.maxLength !== undefined &&
-    (options.maxLength < 1 || !Number.isInteger(options.maxLength))
+    (!Number.isInteger(options.maxLength) || options.maxLength < 1)
   ) {
     throw new RangeError('maxLength must be an integer greater than or equal to 1');
   }

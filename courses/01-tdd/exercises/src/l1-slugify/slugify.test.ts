@@ -41,7 +41,7 @@ test('two words are joined by a dash', () => {
   expect(slugify('Hello   World')).toBe('hello-world');
 });
 
-test('every character that isn\'t a letter or digit is a word boundary', () => {
+test("every character that isn't a letter or digit is a word boundary", () => {
   expect(slugify('Hello-World')).toBe('hello-world');
   expect(slugify('Hello_World')).toBe('hello-world');
   expect(slugify('Hello, World!')).toBe('hello-world');
@@ -76,7 +76,7 @@ test.each([
   ['Hello World', { maxLength: 2 }, 'he'],
   ['Hello World', { maxLength: 3 }, 'hel'],
   ['Hello World', { maxLength: 4 }, 'hell'],
-])('slugify truncates hard-cut to maxLength (%s, %o)', (input, options, expected) => {
+])('"when the first word is longer than maxLength (%s, %o)', (input, options, expected) => {
   expect(slugify(input, options)).toBe(expected);
 });
 

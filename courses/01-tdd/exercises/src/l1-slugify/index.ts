@@ -3,7 +3,7 @@ export interface SlugifyOptions {
   maxLength?: number;
 }
 
-export function slugify(input: string, options: SlugifyOptions = {}): string {
+function validateOptions(options: SlugifyOptions): void {
   if (
     options.maxLength !== undefined &&
     (!Number.isInteger(options.maxLength) || options.maxLength < 1)
@@ -19,23 +19,33 @@ export function slugify(input: string, options: SlugifyOptions = {}): string {
   ) {
     throw new RangeError('separator must be a non-empty string containing no letters or digits');
   }
+}
 
-  // Normalize the input string to remove accents and convert to lowercase
-  const normalized = input
+function normalize(input: string): string {
+  return input
     .toLowerCase()
-    .normalize('NFD') // Split accented characters into base + accent
-    .replace(/[\u0300-\u036f]/g, ''); // Remove accent marks
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, ''); // Remove diacritics
+}
 
-  const separator = options.separator ?? '-';
-  const escapedSep = separator.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  const trimSepRegex = new RegExp(`^(?:${escapedSep})+|(?:${escapedSep})+$`, 'g');
-
-  let slug = normalized
+function getSlug(input: string, separator: string, trimSepRegex: RegExp): string {
+  return input
     .trim()
     .replace(/&/g, ' and ')
     .replace(/['’]/g, '')
     .replace(/[^a-z0-9]+/g, separator)
     .replace(trimSepRegex, '');
+}
+
+export function slugify(input: string, options: SlugifyOptions = {}): string {
+  validateOptions(options);
+  const normalized = normalize(input);
+
+  const separator = options.separator ?? '-';
+  const escapedSep = separator.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const trimSepRegex = new RegExp(`^(?:${escapedSep})+|(?:${escapedSep})+$`, 'g');
+
+  let slug = getSlug(normalized, separator, trimSepRegex);
 
   if (options.maxLength !== undefined && slug.length > options.maxLength) {
     if (slug.startsWith(separator, options.maxLength)) {

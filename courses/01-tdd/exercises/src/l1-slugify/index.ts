@@ -28,7 +28,7 @@ function normalize(input: string): string {
     .replace(/[\u0300-\u036f]/g, ''); // Remove diacritics
 }
 
-function getSlug(input: string, separator: string, trimSepRegex: RegExp): string {
+function transformTextIntoSeparatorJoinedWords(input: string, separator: string, trimSepRegex: RegExp): string {
   return input
     .trim()
     .replace(/&/g, ' and ')
@@ -37,32 +37,27 @@ function getSlug(input: string, separator: string, trimSepRegex: RegExp): string
     .replace(trimSepRegex, '');
 }
 
-function slugTruncate(
-  slug: string,
-  maxLength: number | undefined,
-  separator: string,
-): string {
+function slugTruncate(slug: string, maxLength: number | undefined, separator: string): string {
   if (maxLength === undefined || slug.length <= maxLength) {
     return slug;
   }
   if (slug.startsWith(separator, maxLength)) {
     return slug.slice(0, maxLength);
-  } else {
-    const lastSeparator = slug.lastIndexOf(separator, maxLength);
-    return lastSeparator > 0 ? slug.slice(0, lastSeparator) : slug.slice(0, maxLength);
   }
+  const lastSeparator = slug.lastIndexOf(separator, maxLength);
+  return lastSeparator > 0 ? slug.slice(0, lastSeparator) : slug.slice(0, maxLength);
+}
+
+function extractRegexBuilder(separator: string): RegExp {
+  const escapedSep = separator.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const trimSepRegex = new RegExp(`^(?:${escapedSep})+|(?:${escapedSep})+$`, 'g');
+  return trimSepRegex;
 }
 
 export function slugify(input: string, options: SlugifyOptions = {}): string {
   validateOptions(options);
   const normalized = normalize(input);
-
   const separator = options.separator ?? '-';
-  const escapedSep = separator.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  const trimSepRegex = new RegExp(`^(?:${escapedSep})+|(?:${escapedSep})+$`, 'g');
-  const slug = getSlug(normalized, separator, trimSepRegex);
-  
-  const truncatedSlug = slugTruncate(slug, options.maxLength, separator);
-
-  return truncatedSlug;
+  const slug = transformTextIntoSeparatorJoinedWords(normalized, separator, extractRegexBuilder(separator));
+  return slugTruncate(slug, options.maxLength, separator);
 }

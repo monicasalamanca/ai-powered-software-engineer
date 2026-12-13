@@ -37,6 +37,23 @@ function getSlug(input: string, separator: string, trimSepRegex: RegExp): string
     .replace(trimSepRegex, '');
 }
 
+function validateSlug(slug: string, maxLength: number | undefined, trimSepRegex: string, separator: string): string {
+  if (slug.length === 0) {
+    return slug;
+  }
+  let tempSlug = slug.replace(trimSepRegex, '');
+  if (maxLength !== undefined && slug.length > maxLength) {
+    if (slug.startsWith(separator, maxLength)) {
+      tempSlug = slug.slice(0, maxLength);
+    } else {
+      const lastSeparator = slug.lastIndexOf(separator, maxLength);
+      tempSlug = lastSeparator > 0 ? slug.slice(0, lastSeparator) : slug.slice(0, maxLength);
+    }
+    return tempSlug;
+  }
+  return tempSlug;
+}
+
 export function slugify(input: string, options: SlugifyOptions = {}): string {
   validateOptions(options);
   const normalized = normalize(input);
@@ -47,15 +64,7 @@ export function slugify(input: string, options: SlugifyOptions = {}): string {
 
   let slug = getSlug(normalized, separator, trimSepRegex);
 
-  if (options.maxLength !== undefined && slug.length > options.maxLength) {
-    if (slug.startsWith(separator, options.maxLength)) {
-      slug = slug.slice(0, options.maxLength);
-    } else {
-      const lastSeparator = slug.lastIndexOf(separator, options.maxLength);
-      slug = lastSeparator > 0 ? slug.slice(0, lastSeparator) : slug.slice(0, options.maxLength);
-    }
-    slug = slug.replace(trimSepRegex, '');
-  }
+  slug = validateSlug(slug, options.maxLength, trimSepRegex.source, separator);
 
   return slug;
 }

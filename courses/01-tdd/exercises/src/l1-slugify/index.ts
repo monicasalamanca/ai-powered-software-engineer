@@ -40,21 +40,17 @@ function getSlug(input: string, separator: string, trimSepRegex: RegExp): string
 function slugTruncate(
   slug: string,
   maxLength: number | undefined,
-  trimSepRegex: string,
   separator: string,
 ): string {
-  if (maxLength === 0) {
+  if (maxLength === undefined || slug.length <= maxLength) {
     return slug;
   }
-  if (maxLength !== undefined && slug.length > maxLength) {
-    if (slug.startsWith(separator, maxLength)) {
-      return slug.slice(0, maxLength);
-    } else {
-      const lastSeparator = slug.lastIndexOf(separator, maxLength);
-      return lastSeparator > 0 ? slug.slice(0, lastSeparator) : slug.slice(0, maxLength);
-    }
+  if (slug.startsWith(separator, maxLength)) {
+    return slug.slice(0, maxLength);
+  } else {
+    const lastSeparator = slug.lastIndexOf(separator, maxLength);
+    return lastSeparator > 0 ? slug.slice(0, lastSeparator) : slug.slice(0, maxLength);
   }
-  return slug.replace(trimSepRegex, '');
 }
 
 export function slugify(input: string, options: SlugifyOptions = {}): string {
@@ -64,10 +60,9 @@ export function slugify(input: string, options: SlugifyOptions = {}): string {
   const separator = options.separator ?? '-';
   const escapedSep = separator.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const trimSepRegex = new RegExp(`^(?:${escapedSep})+|(?:${escapedSep})+$`, 'g');
-
   const slug = getSlug(normalized, separator, trimSepRegex);
-
-  const truncatedSlug = slugTruncate(slug, options.maxLength, trimSepRegex.source, separator);
+  
+  const truncatedSlug = slugTruncate(slug, options.maxLength, separator);
 
   return truncatedSlug;
 }

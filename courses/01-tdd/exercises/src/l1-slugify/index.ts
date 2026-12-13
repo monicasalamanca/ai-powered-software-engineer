@@ -28,7 +28,11 @@ function normalize(input: string): string {
     .replace(/[\u0300-\u036f]/g, ''); // Remove diacritics
 }
 
-function transformTextIntoSeparatorJoinedWords(input: string, separator: string, trimSepRegex: RegExp): string {
+function transformTextIntoSeparatorJoinedWords(
+  input: string,
+  separator: string,
+  trimSepRegex: RegExp,
+): string {
   return input
     .trim()
     .replace(/&/g, ' and ')
@@ -58,6 +62,10 @@ export function slugify(input: string, options: SlugifyOptions = {}): string {
   validateOptions(options);
   const normalized = normalize(input);
   const separator = options.separator ?? '-';
-  const slug = transformTextIntoSeparatorJoinedWords(normalized, separator, extractRegexBuilder(separator));
+  const slug = transformTextIntoSeparatorJoinedWords(
+    normalized,
+    separator,
+    extractRegexBuilder(separator),
+  );
   return slugTruncate(slug, options.maxLength, separator);
 }
